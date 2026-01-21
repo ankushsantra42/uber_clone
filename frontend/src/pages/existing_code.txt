@@ -1,0 +1,40 @@
+home.jsx
+<div className='w-full h-screen absolute top-0 flex flex-col justify-end'>
+                <div className='h-[30%] bg-white w-full p-3 pb-9 relative'>
+                    <h5 
+                    ref={pannelCloseRef}
+                    onClick={() => setPannelOpen(false)}
+                    className='absolute top-2 right-8 font-bold text-xl'>
+                    <i className="ri-arrow-down-wide-line"></i>
+                    </h5>
+                    <h4 className='text-4xl font-semibold mb-4 w-full'>Find a trip</h4>
+                    <form onSubmit={(e) => submithandler(e)} >
+                        <div className="line w-1 h-16 absolute left-10 top-[43%] rounded-full bg-black"></div>
+                        <input
+                            value={pickup}
+                            onChange={(e) => setPickup(e.target.value)}
+                            onClick={() => setPannelOpen(true)}
+                            className='border p-3 pl-14 mt-4 w-full rounded-lg placeholder:text-xl'
+                            type="text"
+                            placeholder='Enter your pick-up location'
+                        />
+                        <input
+                            value={dropoff}
+                            onChange={(e) => setDropoff(e.target.value)}
+                            onClick={() => setPannelOpen(true)}
+                            className='border p-3 pl-14 mt-4 w-full rounded-lg placeholder:text-xl'
+                            type="text"
+                            placeholder='Enter your drop-off location'
+                        />
+                    </form>
+                </div>
+                
+                <div ref={pannelRef} className='h-0 bg-white'>
+                    {/* Add content here */}
+                    <LocationSearchPannel setPannelOpen={setPannelOpen} veichelPannel={veichelPannel} setVeichelPannel={setVeichelPannel}/>
+                </div> 
+               
+            </div>
+
+
+
